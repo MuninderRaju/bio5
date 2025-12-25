@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Biology Paper-2 Mock Test - Part 5</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff3e0; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #e65100, #ff9800); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #ffe0b2; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ffcc80; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #e65100; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fff3e0; border-color: #e65100; }
+        #submit-btn { width: 100%; padding: 15px; background: #e65100; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #e65100; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #e65100; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Biology Paper-2: Part 5</h1>
+        <p>Digestive System & Nutrition - Application Questions (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #e65100; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / ఫలితాలు సమర్పించండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #e65100;">Test Results / ఫలితాలు</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test / మళ్ళీ వ్రాయండి</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Which enzyme present in saliva starts the digestion of carbohydrates? | లాలాజలంలో ఉండి పిండిపదార్థాల జీర్ణక్రియను ప్రారంభించే ఎంజైమ్ ఏది?", options: ["Pepsin | పెప్సిన్", "Salivary Amylase (Ptyalin) | లాలాజల ఎమైలేజ్ (టయాలిన్)", "Trypsin | ట్రిప్సిన్", "Lipase | లైపేజ్"], correct: 1 },
+        { q: "2. Bile juice is produced by which organ? | పైత్యరసం ఏ అవయవం ద్వారా ఉత్పత్తి అవుతుంది?", options: ["Stomach | జీర్ణాశయం", "Pancreas | క్లోమం", "Liver | కాలేయం", "Small Intestine | చిన్న ప్రేగు"], correct: 2 },
+        { q: "3. Deficiency of Vitamin A causes: | విటమిన్ 'ఎ' లోపం వల్ల కలిగే వ్యాధి:", options: ["Scurvy | స్కర్వీ", "Rickets | రికెట్స్", "Night blindness | రేచీకటి", "Beriberi | బెరిబెరి"], correct: 2 },
+        { q: "4. Kwashiorkor is caused due to the deficiency of: | క్వాషియార్కర్ వ్యాధి దేని లోపం వల్ల కలుగుతుంది?", options: ["Vitamins | విటమిన్లు", "Proteins | ప్రోటీన్లు", "Carbohydrates | కార్బోహైడ్రేట్లు", "Fats | కొవ్వులు"], correct: 1 },
+        { q: "5. In which part of the digestive system is water mainly absorbed? | జీర్ణ వ్యవస్థలోని ఏ భాగంలో నీరు ప్రధానంగా శోషించబడుతుంది?", options: ["Stomach", "Small Intestine", "Large Intestine | పెద్ద ప్రేగు", "Esophagus"], correct: 2 },
+        { q: "6. Which vitamin is also known as 'Sunshine Vitamin'? | ఏ విటమిన్ ను 'సన్ షైన్ విటమిన్' అని పిలుస్తారు?", options: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"], correct: 2 },
+        { q: "7. Emulsification of fats is done by: | కొవ్వుల ఎమల్సీకరణం (Emulsification) దేని ద్వారా జరుగుతుంది?", options: ["HCl", "Bile salts | పైత్యరస లవణాలు", "Pepsin", "Amylase"], correct: 1 },
+        { q: "8. The finger-like projections in the small intestine for absorption are: | శోషణ కోసం చిన్న ప్రేగులో ఉండే వేళ్ల వంటి నిర్మాణాలను ఏమంటారు?", options: ["Alveoli", "Villi | విల్లి (చూషకాలు)", "Nephrons", "Dendrites"], correct: 1 },
+        { q: "9. Vitamin C is found abundantly in: | విటమిన్ 'సి' ఏ ఆహార పదార్థాలలో సమృద్ధిగా లభిస్తుంది?", options: ["Milk | పాలు", "Citrus fruits | సిట్రస్ ఫలాలు (నిమ్మ, నారింజ)", "Meat | మాంసం", "Rice | బియ్యం"], correct: 1 },
+        { q: "10. Hydrochloric acid (HCl) is secreted in: | హైడ్రోక్లోరిక్ ఆమ్లం (HCl) ఎక్కడ స్రవించబడుతుంది?", options: ["Mouth", "Stomach | జీర్ణాశయం", "Liver", "Pancreas"], correct: 1 },
+        { q: "11. 'Rickets' affects which part of the body? | 'రికెట్స్' వ్యాధి శరీరంలోని ఏ భాగాన్ని ప్రభావితం చేస్తుంది?", options: ["Skin", "Eyes", "Bones | ఎముకలు", "Gums"], correct: 2 },
+        { q: "12. The hardest substance in the human body is: | మానవ శరీరంలో అత్యంత గట్టి పదార్థం ఏది?", options: ["Bone | ఎముక", "Enamel of teeth | దంతాల ఎనామెల్", "Cartilage", "Skull"], correct: 1 },
+        { q: "13. Digestion of proteins begins in: | ప్రోటీన్ల జీర్ణక్రియ ఎక్కడ ప్రారంభమవుతుంది?", options: ["Mouth", "Stomach | జీర్ణాశయం", "Small Intestine", "Large Intestine"], correct: 1 },
+        { q: "14. Vitamin K is essential for: | విటమిన్ 'కె' దేనికి అవసరం?", options: ["Night vision", "Blood clotting | రక్తం గడ్డకట్టడానికి", "Strong bones", "Healthy skin"], correct: 1 },
+        { q: "15. Which organ is both an exocrine and endocrine gland? | ఏ అవయవం వినాళ మరియు సనాళ గ్రంథిగా పనిచేస్తుంది?", options: ["Liver", "Pancreas | క్లోమం", "Thyroid", "Adrenal"], correct: 1 },
+        { q: "16. Beriberi is caused by the deficiency of: | బెరిబెరి వ్యాధి ఏ విటమిన్ లోపం వల్ల కలుగుతుంది?", options: ["Vitamin B1 (Thiamine) | విటమిన్ B1", "Vitamin B2", "Vitamin B12", "Vitamin C"], correct: 0 },
+        { q: "17. The wave-like movement that pushes food through the gut is: | ఆహార నాళంలో ఆహారాన్ని ముందుకు నెట్టే తరంగాల వంటి కదలికలు?", options: ["Osmosis", "Peristalsis | పెరిస్టాల్సిస్", "Diffusion", "Circulation"], correct: 1 },
+        { q: "18. Which mineral is essential for the formation of Hemoglobin? | హిమోగ్లోబిన్ ఏర్పడటానికి అవసరమైన ఖనిజం ఏది?", options: ["Calcium", "Iodine", "Iron | ఇనుము", "Magnesium"], correct: 2 },
+        { q: "19. Pellagra is caused by the deficiency of: | పెల్లాగ్రా వ్యాధి దేని లోపం వల్ల కలుగుతుంది?", options: ["Niacin (B3) | నియాసిన్", "Retinol", "Calciferol", "Tocopherol"], correct: 0 },
+        { q: "20. The largest gland in the human body is: | మానవ శరీరంలో అతిపెద్ద గ్రంథి ఏది?", options: ["Pancreas", "Liver | కాలేయం", "Thyroid", "Salivary gland"], correct: 1 },
+        { q: "21. Complete digestion of food takes place in: | ఆహారం పూర్తిగా ఎక్కడ జీర్ణమవుతుంది?", options: ["Stomach", "Small Intestine | చిన్న ప్రేగు", "Large Intestine", "Mouth"], correct: 1 },
+        { q: "22. Scurvy is characterized by: | స్కర్వీ వ్యాధి ప్రధాన లక్షణం ఏమిటి?", options: ["Weak bones", "Bleeding gums | చిగుళ్ల నుండి రక్తం కారడం", "Loss of memory", "Skin rashes"], correct: 1 },
+        { q: "23. Which vitamin is synthesized by bacteria in the large intestine? | పెద్ద ప్రేగులోని బాక్టీరియా ఏ విటమిన్ ను సంశ్లేషణ చేస్తుంది?", options: ["Vitamin A", "Vitamin B12 & K | విటమిన్ B12 మరియు K", "Vitamin C", "Vitamin D"], correct: 1 },
+        { q: "24. Marasmus is a disease caused by deficiency of: | మెరాస్మస్ వ్యాధి దేని లోపం వల్ల వస్తుంది?", options: ["Only Proteins", "Both Proteins and Calories | ప్రోటీన్లు మరియు క్యాలరీలు రెండూ", "Only Fats", "Vitamins"], correct: 1 },
+        { q: "25. Pepsin converts: | పెప్సిన్ దేనిని దేనిగా మారుస్తుంది?", options: ["Fats to Fatty acids", "Proteins to Peptones | ప్రోటీన్లను పెప్టోన్లుగా", "Starch to Maltose", "Sucrose to Glucose"], correct: 1 },
+        { q: "26. Goitre is caused by the deficiency of: | గొంతు వాపు (గాయిటర్) దేని లోపం వల్ల వస్తుంది?", options: ["Iron", "Iodine | అయోడిన్", "Fluorine", "Potassium"], correct: 1 },
+        { q: "27. Which acid is present in the stomach to kill bacteria? | హానికర బాక్టీరియాను చంపడానికి జీర్ణాశయంలో ఉండే ఆమ్లం?", options: ["Sulfuric acid", "Hydrochloric acid | హైడ్రోక్లోరిక్ ఆమ్లం", "Citric acid", "Acetic acid"], correct: 1 },
+        { q: "28. Trypsin is secreted by: | ట్రిప్సిన్ ను ఏ అవయవం స్రవిస్తుంది?", options: ["Liver", "Pancreas | క్లోమం", "Stomach", "Salivary gland"], correct: 1 },
+        { q: "29. Glossitis (red tongue) is caused by deficiency of: | నాలుక ఎర్రబడటం (గ్లాసైటిస్) దేని లోపం వల్ల వస్తుంది?", options: ["Vitamin B1", "Vitamin B2 (Riboflavin) | విటమిన్ B2", "Vitamin A", "Vitamin D"], correct: 1 },
+        { q: "30. The pH of gastric juice is approximately: | జీర్ణ రసం (Gastric juice) యొక్క pH విలువ సుమారుగా ఎంత?", options: ["7.0", "1.5 to 3.5 (Acidic) | 1.5 నుండి 3.5", "8.5", "10.0"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30 / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
